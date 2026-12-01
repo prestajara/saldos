@@ -11,13 +11,25 @@
 
   <style>
     :root {
-      --bg: #F2F2F7; --card: #FFFFFF; --text: #1C1C1E; --text-sec: #6B6B6B;
-      --text-light: #AEAEB2; --gold: #C9A000; --gold-light: #E8C060;
-      --gold-bg: linear-gradient(145deg, #F7E8B0 0%, #EAC94A 45%, #C08A00 100%);
-      --green-bg: linear-gradient(145deg, #A8E0B5 0%, #34C759 45%, #16A34A 100%);
-      --orange: #16a34a; --green: #34C759; --green-dark: #16A34A; --border: #E5E5EA;
-      --shadow: 0 2px 12px rgba(0,0,0,0.08); --radius-sm: 10px;
-      --verde-jara: #439859; --verde-jara-dark: #347a46; --verde-jara-light: #e8f5ec;
+      --bg: #F2F2F7; --card: #FFFFFF; 
+      --text: #1C1C1E; --text-sec: #6B6B6B; --text-light: #AEAEB2; 
+      
+      /* Nuevos colores corporativos (Verde PrestaJara y Oro Bronce) */
+      --verde-jara: #0f9d58; 
+      --verde-jara-dark: #0b7340; 
+      --verde-jara-light: #e8f5ec;
+      --gold: #A67C00; 
+      --gold-light: #B8860B;
+      --gold-bg: linear-gradient(145deg, #D4AF37 0%, #AA7C11 45%, #8B6508 100%);
+      --green-bg: linear-gradient(145deg, #A8E0B5 0%, #0f9d58 45%, #0b7340 100%);
+      
+      --orange: #0f9d58; 
+      --green: #0f9d58; 
+      --green-dark: #0b7340; 
+      --border: #E5E5EA;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08); 
+      --radius-sm: 10px;
+      
       --azul-instruccion: #0a3d62; --bg-banner-ice: #eef6ff;
       --error-color: #ff3b30; --warning-amber: #e17055;
     }
@@ -42,7 +54,7 @@
     .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text-light); font-size: 0.65rem; font-weight: 700; min-width: 65px; cursor: pointer; padding: 7px 14px 5px; border-radius: 12px; transition: all 0.2s; }
     .nav-item span { line-height: 1; }
     .nav-item i { font-size: 1.25rem; font-weight: 900; }
-    .nav-item.active-nav { background: #1C1C1E; color: white; }
+    .nav-item.active-nav { background: var(--verde-jara); color: white; }
     .nav-item.active-nav i { color: white; }
 
     /* === ANIMATIONS === */
@@ -65,21 +77,21 @@
     /* === LOGIN === */
     #vista-login { min-height: 100vh; background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 28px 60px; }
     .login-logo-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 36px; }
-    .login-logo-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; box-shadow: 0 8px 28px rgba(22,163,74,0.25); margin-bottom: 16px; }
+    .login-logo-img { width: 80px; height: 80px; border-radius: 50%; object-fit: contain; box-shadow: 0 8px 28px rgba(15, 157, 88, 0.25); margin-bottom: 16px; background: white; padding: 5px; }
     .login-brand { font-size: 1.45rem; font-weight: 900; color: #1C1C1E; letter-spacing: -0.3px; }
-    .login-brand span { color: var(--orange); }
+    .login-brand span { color: var(--verde-jara); }
     .login-tagline { font-size: 0.82rem; color: var(--text-sec); font-weight: 500; margin-top: 5px; }
     .login-card { width: 100%; background: #F9FAF9; border-radius: 20px; padding: 28px 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); border: 1px solid #E8F5E9; }
-    .login-card-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .login-card-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; color: #1C1C1E; }
     .login-card-sub { font-size: 0.82rem; color: var(--text-sec); font-weight: 500; margin-bottom: 26px; }
     .login-field { margin-bottom: 18px; }
     .login-label { font-size: 0.8rem; font-weight: 700; color: var(--text-sec); margin-bottom: 8px; display: block; }
     .login-input-wrap { position: relative; }
     .login-input { width: 100%; padding: 14px 46px 14px 16px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 0.97rem; font-weight: 600; background: white; color: var(--text); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
-    .login-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(22,163,74,0.12); }
+    .login-input:focus { border-color: var(--verde-jara); box-shadow: 0 0 0 3px rgba(15,157,88,0.12); }
     .login-input-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #AEAEB2; font-size: 1rem; }
     .toggle-pass { cursor: pointer; background: none; border: none; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #AEAEB2; font-size: 1rem; padding: 0; }
-    .btn-login { width: 100%; background: var(--orange); color: white; border: none; border-radius: 13px; padding: 16px; font-size: 1rem; font-weight: 800; margin-top: 8px; transition: opacity 0.18s; letter-spacing: 0.2px; }
+    .btn-login { width: 100%; background: var(--verde-jara); color: white; border: none; border-radius: 13px; padding: 16px; font-size: 1rem; font-weight: 800; margin-top: 8px; transition: opacity 0.18s; letter-spacing: 0.2px; }
     .btn-login:hover { opacity: 0.85; }
     .btn-login:disabled { opacity: 0.55; cursor: not-allowed; }
     .login-error { display: flex; align-items: center; gap: 8px; background: #FFF0F0; border: 1px solid #FFD0D0; border-radius: 10px; padding: 11px 14px; margin-top: 14px; font-size: 0.82rem; color: #C0392B; font-weight: 600; }
@@ -91,8 +103,8 @@
     /* === SPLASH === */
     #vista-carga { background: white; min-height: 100vh; padding: 56px 28px 40px; display: flex; flex-direction: column; align-items: flex-start; }
     .splash-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 70px; }
-    .splash-logo-img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
-    .splash-logo-name { font-size: 1.5rem; font-weight: 400; }
+    .splash-logo-img { width: 42px; height: 42px; border-radius: 50%; object-fit: contain; }
+    .splash-logo-name { font-size: 1.5rem; font-weight: 400; color: #1C1C1E; }
     .splash-logo-name strong { font-weight: 800; color: #1C1C1E; }
     .pay-badge-3d { width: 110px; height: 88px; background: #2A2A2A; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 44px; position: relative; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.35); transition: background 0.3s; }
     .pay-badge-3d::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%); }
@@ -104,44 +116,44 @@
     .splash-premium-row .prem-text { font-size: 1rem; font-weight: 800; letter-spacing: 0.5px; background: var(--gold-bg); -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: all 0.3s; }
     .splash-title { font-size: 1.9rem; font-weight: 800; line-height: 1.2; margin-bottom: 14px; color: #1C1C1E; }
     .splash-desc { font-size: 0.97rem; color: var(--text-sec); line-height: 1.6; margin-bottom: 44px; }
-    .splash-pct-label { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; }
+    .splash-pct-label { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; color: #1C1C1E; }
     .progress-track { width: 100%; height: 6px; background: #E5E5EA; border-radius: 3px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; background: #1C1C1E; border-radius: 3px; width: 0%; transition: width 2s linear; }
+    .progress-bar-fill { height: 100%; background: var(--verde-jara); border-radius: 3px; width: 0%; transition: width 2s linear; }
 
     /* === DASHBOARD === */
     #vista-dashboard { padding-bottom: 90px; }
-    .dash-top-bar { background: #1C1C1E; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .dash-top-bar { background: var(--verde-jara); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
     .user-greeting { font-size: 1.15rem; font-weight: 800; color: white; margin-bottom: 0; }
-    .btn-logout-circle { background: #2A2A2A; border: none; border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
+    .btn-logout-circle { background: rgba(255,255,255,0.15); border: none; border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
     .btn-logout-circle i { color: white; font-size: 1rem; margin-left: 2px; }
-    .btn-logout-circle:hover { background: #3A3A3C; }
+    .btn-logout-circle:hover { background: rgba(255,255,255,0.25); }
     .cuenta-line { height: 2px; background: var(--gold); width: 100%; transition: background 0.3s; }
     .dash-header { padding: 16px 18px 14px; }
     .dash-title { font-size: 1.35rem; font-weight: 800; line-height: 1.2; color: #1C1C1E; }
     .dash-subtitle { display: flex; align-items: center; gap: 6px; color: var(--text-sec); font-size: 0.85rem; margin-top: 5px; font-weight: 600; }
-    .dash-subtitle i { color: var(--green); font-size: 0.85rem; }
-    .premium-card-outer { margin: 0 16px 14px; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.15); }
-    .premium-card-header { background: #1C1C1E; padding: 14px 18px; display: flex; align-items: center; gap: 7px; cursor: pointer; }
+    .dash-subtitle i { color: var(--verde-jara); font-size: 0.85rem; }
+    .premium-card-outer { margin: 0 16px 14px; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.12); }
+    .premium-card-header { background: var(--verde-jara); padding: 14px 18px; display: flex; align-items: center; gap: 7px; cursor: pointer; }
     .prem-star-icon { color: var(--gold-light); font-size: 1rem; }
     .prem-header-text { color: white; font-weight: 800; font-size: 0.97rem; }
     .prem-header-text .chevron { opacity: 0.6; font-size: 0.75rem; margin-left: 4px; }
-    .premium-card-body { background: linear-gradient(145deg, #F7E9B5 0%, #EAC94A 45%, #C08A00 100%); padding: 22px 20px 28px; position: relative; overflow: hidden; }
+    .premium-card-body { background: var(--gold-bg); padding: 22px 20px 28px; position: relative; overflow: hidden; }
     .premium-card-body::after { content: '✦'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 4.5rem; color: rgba(255,255,255,0.28); pointer-events: none; }
-    .credit-revolv-label { font-size: 0.8rem; color: rgba(0,0,0,0.5); font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+    .credit-revolv-label { font-size: 0.8rem; color: rgba(0,0,0,0.6); font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
     .credit-revolv-label i { font-size: 0.72rem; }
     .credit-big-amount { font-size: 2.6rem; font-weight: 900; color: #1C1C1E; letter-spacing: -1px; }
     .info-row-card { background: white; margin: 0 16px 12px; border-radius: var(--radius-sm); padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow); }
     .info-row-label { font-size: 0.88rem; color: var(--text-sec); font-weight: 500; }
-    .info-row-value { font-size: 0.88rem; font-weight: 800; }
-    .btn-dark { display: block; width: calc(100% - 32px); margin: 0 16px 12px; background: #1C1C1E; color: white; border: none; border-radius: 14px; padding: 19px; font-size: 1.08rem; font-weight: 800; transition: opacity 0.18s; }
+    .info-row-value { font-size: 0.88rem; font-weight: 800; color: #1C1C1E; }
+    .btn-dark { display: block; width: calc(100% - 32px); margin: 0 16px 12px; background: var(--verde-jara); color: white; border: none; border-radius: 14px; padding: 19px; font-size: 1.08rem; font-weight: 800; transition: opacity 0.18s; }
     .btn-dark:hover { opacity: 0.82; }
-    .btn-outline { display: block; width: calc(100% - 32px); margin: 0 16px 12px; background: white; color: #1C1C1E; border: 2px solid #1C1C1E; border-radius: 14px; padding: 17px; font-size: 1.08rem; font-weight: 800; transition: all 0.18s; }
-    .btn-outline:hover { background: #1C1C1E; color: white; }
+    .btn-outline { display: block; width: calc(100% - 32px); margin: 0 16px 12px; background: white; color: var(--verde-jara); border: 2px solid var(--verde-jara); border-radius: 14px; padding: 17px; font-size: 1.08rem; font-weight: 800; transition: all 0.18s; }
+    .btn-outline:hover { background: var(--verde-jara); color: white; }
     .note-card { background: white; margin: 0 16px 12px; border-radius: var(--radius-sm); padding: 15px 18px; box-shadow: var(--shadow); cursor: pointer; }
-    .note-title-row { display: flex; align-items: center; font-size: 0.87rem; font-weight: 700; gap: 5px; flex-wrap: wrap; }
+    .note-title-row { display: flex; align-items: center; font-size: 0.87rem; font-weight: 700; gap: 5px; flex-wrap: wrap; color: #1C1C1E; }
     .note-title-row .note-divider { color: var(--text-light); margin: 0 4px; }
     .note-body { font-size: 0.8rem; color: var(--text-sec); margin-top: 5px; font-weight: 500; }
-    .premium-bar-btn { background: #1C1C1E; margin: 0 16px 20px; border-radius: 12px; border: none; padding: 13px 18px; width: calc(100% - 32px); display: flex; align-items: center; color: white; cursor: pointer; }
+    .premium-bar-btn { background: var(--verde-jara); margin: 0 16px 20px; border-radius: 12px; border: none; padding: 13px 18px; width: calc(100% - 32px); display: flex; align-items: center; color: white; cursor: pointer; }
     .prem-bar-inner { display: flex; align-items: center; gap: 8px; font-size: 0.87rem; font-weight: 700; }
     .prem-bar-count { color: var(--gold-light); }
     .section-div { height: 8px; background: var(--bg); }
@@ -149,26 +161,26 @@
     .mi-pago-wrap { background: white; padding: 20px 18px; }
     .mi-pago-label { font-size: 0.9rem; font-weight: 600; color: var(--text-sec); margin-bottom: 13px; }
     .mi-pago-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .mi-pago-amount { font-size: 1.65rem; font-weight: 900; display: inline; }
-    .mi-pago-original { font-size: 0.9rem; color: var(--orange); text-decoration: line-through; margin-left: 8px; font-weight: 600; }
+    .mi-pago-amount { font-size: 1.65rem; font-weight: 900; color: #1C1C1E; display: inline; }
+    .mi-pago-original { font-size: 0.9rem; color: var(--verde-jara); text-decoration: line-through; margin-left: 8px; font-weight: 600; }
     .mi-pago-info-icon { color: #C0C0C0; font-size: 0.78rem; margin-left: 5px; }
     .mi-pago-due { font-size: 0.8rem; color: var(--text-sec); margin-top: 5px; font-weight: 500; }
     .ver-btn-gray { background: #F0F0F5; border: none; border-radius: 10px; padding: 11px 22px; font-size: 0.92rem; font-weight: 800; color: #1C1C1E; transition: background 0.18s; flex-shrink: 0; }
     .ver-btn-gray:hover { background: #E0E0EA; }
     .referral-section { background: white; padding: 20px 18px; }
     .referral-eyebrow { font-size: 0.85rem; color: var(--text-sec); font-style: italic; margin-bottom: 8px; font-weight: 500; }
-    .referral-title { font-size: 1.02rem; font-weight: 700; line-height: 1.45; margin-bottom: 16px; }
+    .referral-title { font-size: 1.02rem; font-weight: 700; line-height: 1.45; margin-bottom: 16px; color: #1C1C1E; }
     .referral-row-outer { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .referral-row-content { flex: 1; min-width: 0; }
     .referral-emoji { font-size: 3.2rem; flex-shrink: 0; }
-    .referral-link-box { background: #1C1C1E; border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 8px; }
-    .copy-icon { color: var(--text-light); font-size: 0.9rem; flex-shrink: 0; }
+    .referral-link-box { background: var(--verde-jara); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 8px; }
+    .copy-icon { color: rgba(255,255,255,0.6); font-size: 0.9rem; flex-shrink: 0; }
     .referral-url { color: white; font-size: 0.8rem; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
     .copy-text-btn { background: transparent; border: none; color: var(--gold-light); font-weight: 800; font-size: 0.85rem; flex-shrink: 0; padding: 0 2px; }
-    .conocer-mas-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; font-weight: 700; margin-top: 12px; text-decoration: underline; cursor: pointer; color: #1C1C1E; }
-    .ver-btn-dark-sm { background: #1C1C1E; color: white; border: none; border-radius: 10px; padding: 11px 18px; font-weight: 800; font-size: 0.87rem; flex-shrink: 0; }
+    .conocer-mas-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; font-weight: 700; margin-top: 12px; text-decoration: underline; cursor: pointer; color: var(--verde-jara); }
+    .ver-btn-dark-sm { background: var(--verde-jara); color: white; border: none; border-radius: 10px; padding: 11px 18px; font-weight: 800; font-size: 0.87rem; flex-shrink: 0; }
     .limites-section { background: white; padding: 20px 18px; }
-    .limite-inner { background: linear-gradient(135deg, #F7E9B5 0%, #EAC94A 100%); border-radius: 12px; padding: 16px; display: flex; align-items: center; justify-content: space-between; }
+    .limite-inner { background: var(--gold-bg); border-radius: 12px; padding: 16px; display: flex; align-items: center; justify-content: space-between; }
     .limite-left-row { display: flex; align-items: center; gap: 12px; }
     .limite-icon-wrap { font-size: 1.5rem; color: #6B4C00; background: rgba(255,255,255,0.4); width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; border-radius: 10px; }
     .limite-label { font-weight: 800; font-size: 0.95rem; color: #1C1C1E; }
@@ -177,9 +189,9 @@
     .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .info-card-item { background: #F2F2F7; border-radius: 14px; padding: 18px 10px; cursor: pointer; transition: background 0.18s; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .info-card-item:hover { background: #E8E8EE; }
-    .info-card-prem { background: linear-gradient(145deg, #F7E9B5 0%, #EAC94A 100%); display: block; padding: 18px 14px; }
+    .info-card-prem { background: var(--gold-bg); display: block; padding: 18px 14px; }
     .info-card-title { font-weight: 800; font-size: 0.9rem; line-height: 1.35; margin-bottom: 12px; color: #1C1C1E; }
-    .info-arrow { font-size: 1.1rem; display: block; margin-top: 12px; }
+    .info-arrow { font-size: 1.1rem; display: block; margin-top: 12px; color: #1C1C1E; }
     .info-prem-coin { font-size: 2.8rem; display: block; margin-top: 16px; text-align: center; color: #1C1C1E; }
 
     /* === CUENTA === */
@@ -188,26 +200,26 @@
     /* === PAGO === */
     #vista-pago { padding-bottom: 90px; background: var(--bg); }
     .pago-topbar { padding: 20px 18px 12px; display: flex; align-items: center; gap: 12px; background: white; }
-    .back-btn-icon { background: none; border: none; font-size: 1.8rem; color: #1C1C1E; padding: 0 8px 0 0; line-height: 1; font-weight: 400; display: flex; align-items: center; }
+    .back-btn-icon { background: none; border: none; font-size: 1.8rem; color: var(--verde-jara); padding: 0 8px 0 0; line-height: 1; font-weight: 400; display: flex; align-items: center; }
     
     .pending-card { background: white; margin: 12px 16px; border-radius: 16px; padding: 24px; box-shadow: var(--shadow); }
     .pending-label-text { font-size: 0.82rem; color: var(--text-sec); font-weight: 500; margin-bottom: 10px; line-height: 1.4; }
-    .pending-big { font-size: 2.3rem; font-weight: 900; letter-spacing: -0.5px; }
-    .pending-original-text { color: var(--orange); text-decoration: line-through; font-size: 1rem; font-weight: 700; margin-left: 8px; }
+    .pending-big { font-size: 2.3rem; font-weight: 900; letter-spacing: -0.5px; color: #1C1C1E; }
+    .pending-original-text { color: var(--verde-jara); text-decoration: line-through; font-size: 1rem; font-weight: 700; margin-left: 8px; }
     .pending-due-text { font-size: 0.8rem; color: var(--text-sec); margin-top: 7px; font-weight: 500; }
     .includes-credits-row { display: flex; align-items: center; gap: 6px; cursor: pointer; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; font-size: 0.85rem; color: var(--text-sec); font-weight: 500; }
     .includes-credits-row span { color: #1C1C1E; font-weight: 700; }
     .plan-section { background: white; padding: 22px 18px; margin-top: 4px; }
-    .plan-title { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
+    .plan-title { font-size: 1rem; font-weight: 800; margin-bottom: 4px; color: #1C1C1E; }
     .plan-total-label { font-size: 0.8rem; color: var(--text-sec); font-weight: 500; margin-bottom: 22px; }
     .plan-item-row { display: flex; align-items: flex-start; margin-bottom: 22px; position: relative; }
     .plan-item-row:last-child { margin-bottom: 0; }
     .plan-item-row:not(:last-child)::after { content: ''; position: absolute; left: 72px; top: 22px; bottom: -14px; width: 2px; background: #E5E5EA; }
     .plan-date-col { width: 58px; text-align: right; font-size: 0.78rem; color: var(--text-sec); padding-top: 3px; font-weight: 600; flex-shrink: 0; }
     .plan-dot-col { width: 28px; display: flex; justify-content: center; flex-shrink: 0; padding-top: 4px; }
-    .plan-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--green); position: relative; z-index: 1; }
+    .plan-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--verde-jara); position: relative; z-index: 1; }
     .plan-info-col { flex: 1; }
-    .plan-monto { font-size: 0.97rem; font-weight: 800; }
+    .plan-monto { font-size: 0.97rem; font-weight: 800; color: #1C1C1E; }
     .plan-detail-text { font-size: 0.75rem; color: var(--text-sec); margin-top: 3px; font-weight: 500; line-height: 1.5; }
     .plan-detail-text .tachado { text-decoration: line-through; }
     .badge-vencido { background: #FDE8E8; color: #C53030; padding: 3px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; margin-left: 8px; display: inline-block; vertical-align: middle; letter-spacing: 0.2px; }
@@ -238,73 +250,73 @@
     .spei-info-card { background: white; margin: 12px 16px; border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
     .spei-monto-label { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--text-sec); font-weight: 600; margin-bottom: 10px; }
     .spei-monto-label i { font-size: 0.8rem; color: #AEAEB2; }
-    .spei-monto-big { font-size: 2.4rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 14px; }
+    .spei-monto-big { font-size: 2.4rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 14px; color: #1C1C1E; }
     .spei-desc-text { font-size: 0.82rem; color: var(--text-sec); line-height: 1.65; font-weight: 500; }
     .metodo-card { background: white; margin: 12px 16px; border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
     .metodo-header { padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; }
-    .metodo-title { font-size: 1rem; font-weight: 800; }
+    .metodo-title { font-size: 1rem; font-weight: 800; color: #1C1C1E; }
     .metodo-body { border-top: 1px solid var(--border); padding: 18px; }
     .campo-group { margin-bottom: 20px; }
     .campo-group:last-child { margin-bottom: 0; }
     .campo-label { font-size: 0.78rem; color: var(--text-sec); font-weight: 600; margin-bottom: 9px; }
     .campo-row { display: flex; align-items: center; gap: 12px; }
-    .campo-valor { font-size: 1rem; font-weight: 900; flex: 1; letter-spacing: 0.2px; word-break: break-all; }
-    .btn-copiar { background: #1C1C1E; color: white; border: none; border-radius: 10px; padding: 11px 20px; font-size: 0.87rem; font-weight: 800; white-space: nowrap; flex-shrink: 0; transition: all 0.2s; }
+    .campo-valor { font-size: 1rem; font-weight: 900; flex: 1; letter-spacing: 0.2px; word-break: break-all; color: #1C1C1E; }
+    .btn-copiar { background: var(--verde-jara); color: white; border: none; border-radius: 10px; padding: 11px 20px; font-size: 0.87rem; font-weight: 800; white-space: nowrap; flex-shrink: 0; transition: all 0.2s; }
     .btn-copiar:hover { opacity: 0.78; }
-    .btn-copiar.copiado { background: var(--green); }
+    .btn-copiar.copiado { background: var(--verde-jara-dark); }
     .warning-box { background: #FFFBF0; border-radius: 12px; padding: 16px 18px; margin: 12px 16px; border: 1px solid #FFE58F; }
     .warning-text { font-size: 0.8rem; color: #664D00; line-height: 1.65; font-weight: 500; }
-    .guia-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.87rem; font-weight: 800; color: #1C1C1E; cursor: pointer; margin-top: 10px; text-decoration: underline; }
+    .guia-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.87rem; font-weight: 800; color: var(--verde-jara); cursor: pointer; margin-top: 10px; text-decoration: underline; }
 
     /* === VISTA LÍMITE DE CRÉDITO === */
     #vista-limites { padding-bottom: 90px; background: var(--bg); }
     .limites-topbar { padding: 20px 18px 14px; background: white; display: flex; align-items: center; gap: 12px; }
     .limites-header-card { background: white; padding: 24px 20px 28px; }
-    .limites-main-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+    .limites-main-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; color: #1C1C1E; }
     .limites-dias { font-size: 0.88rem; color: var(--text-sec); font-weight: 500; margin-bottom: 28px; }
     .limites-dias span { color: #1C1C1E; font-weight: 700; }
     .limite-total-label { font-size: 0.82rem; color: var(--text-sec); font-weight: 600; text-align: center; margin-bottom: 8px; }
-    .limite-total-monto { font-size: 2.8rem; font-weight: 900; letter-spacing: -1px; text-align: center; margin-bottom: 4px; }
+    .limite-total-monto { font-size: 2.8rem; font-weight: 900; letter-spacing: -1px; text-align: center; margin-bottom: 4px; color: #1C1C1E; }
     .como-funcionan-card { background: white; margin: 10px 0 0; padding: 22px 20px; }
-    .como-titulo { font-size: 1.1rem; font-weight: 800; line-height: 1.3; margin-bottom: 22px; }
+    .como-titulo { font-size: 1.1rem; font-weight: 800; line-height: 1.3; margin-bottom: 22px; color: #1C1C1E; }
     .cf-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
     .cf-item:last-child { margin-bottom: 0; }
     .cf-icon-wrap { width: 42px; height: 42px; background: #F2F2F7; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.2rem; }
     .cf-content { flex: 1; }
-    .cf-title { font-size: 0.92rem; font-weight: 800; margin-bottom: 5px; line-height: 1.35; }
+    .cf-title { font-size: 0.92rem; font-weight: 800; margin-bottom: 5px; line-height: 1.35; color: #1C1C1E; }
     .cf-desc { font-size: 0.78rem; color: var(--text-sec); line-height: 1.6; font-weight: 500; }
     .limites-prem-badge { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 18px; }
     .limites-prem-badge span { font-size: 0.9rem; font-weight: 800; background: var(--gold-bg); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.5px; }
-    .btn-solicitar { display: block; width: calc(100% - 32px); margin: 0 16px 16px; background: #1C1C1E; color: white; border: none; border-radius: 14px; padding: 19px; font-size: 1.05rem; font-weight: 800; transition: opacity 0.18s; }
+    .btn-solicitar { display: block; width: calc(100% - 32px); margin: 0 16px 16px; background: var(--verde-jara); color: white; border: none; border-radius: 14px; padding: 19px; font-size: 1.05rem; font-weight: 800; transition: opacity 0.18s; }
     .btn-solicitar:hover { opacity: 0.82; }
 
     /* === VISTA GUÍA DE PAGOS === */
     #vista-guia { padding-bottom: 90px; background: var(--bg); }
     .guia-topbar { padding: 20px 18px 14px; background: white; display: flex; align-items: center; gap: 12px; }
-    .guia-titulo { font-size: 1.4rem; font-weight: 800; }
+    .guia-titulo { font-size: 1.4rem; font-weight: 800; color: #1C1C1E; }
     .guia-clabe-card { background: white; margin: 12px 16px; border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
     .guia-step-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
-    .guia-step-num { width: 30px; height: 30px; border-radius: 50%; background: #1C1C1E; color: white; font-size: 0.88rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-    .guia-step-text { font-size: 0.92rem; font-weight: 700; line-height: 1.4; padding-top: 4px; }
+    .guia-step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--verde-jara); color: white; font-size: 0.88rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .guia-step-text { font-size: 0.92rem; font-weight: 700; line-height: 1.4; padding-top: 4px; color: #1C1C1E; }
     .guia-campo-group { margin-bottom: 20px; }
     .guia-campo-group:last-child { margin-bottom: 0; }
     .guia-campo-label { font-size: 0.78rem; color: var(--text-sec); font-weight: 600; margin-bottom: 9px; }
     .guia-campo-row { display: flex; align-items: center; gap: 12px; }
-    .guia-campo-valor { font-size: 1rem; font-weight: 900; flex: 1; letter-spacing: 0.2px; word-break: break-all; }
+    .guia-campo-valor { font-size: 1rem; font-weight: 900; flex: 1; letter-spacing: 0.2px; word-break: break-all; color: #1C1C1E; }
     .guia-aviso { background: #F9F9F9; border-radius: 12px; padding: 14px 16px; margin: 0 16px 10px; border: 1px solid var(--border); }
     .guia-aviso-text { font-size: 0.8rem; color: var(--text-sec); line-height: 1.65; font-weight: 500; }
     .pasos-card { background: white; margin: 10px 16px; border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
     .paso-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 30px; position: relative; }
     .paso-item:last-child { margin-bottom: 0; }
     .paso-item:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 34px; bottom: -20px; width: 2px; background: #E5E5EA; }
-    .paso-num { width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: white; font-size: 0.85rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .paso-num { width: 32px; height: 32px; border-radius: 50%; background: var(--verde-jara); color: white; font-size: 0.85rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .paso-content { flex: 1; padding-top: 4px; }
-    .paso-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+    .paso-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; color: #1C1C1E; }
     .paso-desc { font-size: 0.8rem; color: var(--text-sec); line-height: 1.6; font-weight: 500; }
     .mockup-pill { background: #F2F2F7; border-radius: 8px; padding: 14px 16px; margin-top: 12px; font-size: 0.78rem; font-weight: 700; color: var(--text-sec); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 8px; }
-    .mockup-pill.dark { background: #1C1C1E; color: white; border-color: #1C1C1E; }
+    .mockup-pill.dark { background: var(--verde-jara); color: white; border-color: var(--verde-jara-dark); }
     .mockup-clabe-box { background: #F2F2F7; border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: 0.78rem; color: var(--text-sec); line-height: 1.8; border: 1px solid var(--border); }
-    .mockup-amount-box { background: #1C1C1E; color: white; border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.85rem; font-weight: 800; text-align: center; }
+    .mockup-amount-box { background: var(--verde-jara); color: white; border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.85rem; font-weight: 800; text-align: center; }
     .ayuda-footer { padding: 16px 18px 8px; text-align: center; }
     .ayuda-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 700; color: var(--text-sec); background: none; border: none; }
 
@@ -321,13 +333,13 @@
     .c-val-curr-bottom { font-size: 0.65rem; font-weight: 800; line-height: 1; margin-top: 2px;}
     .shadow-divider { height: 1px; background: transparent; box-shadow: 0 8px 10px rgba(0,0,0,0.06); border-bottom: 1px solid #E5E5EA; margin: 0 0 14px; }
     .terms-title { font-size: 1.1rem; font-weight: 800; margin: 0 18px 12px; color: #1C1C1E; }
-    .option-card { background: #1C1C1E; color: white; margin: 0 18px 10px; border-radius: 20px; padding: 22px 20px; display: flex; align-items: center; gap: 16px; position: relative; border: 2px solid transparent; transition: all 0.2s; cursor: pointer; }
-    .option-card.selected { border-color: var(--green); }
+    .option-card { background: var(--verde-jara); color: white; margin: 0 18px 10px; border-radius: 20px; padding: 22px 20px; display: flex; align-items: center; gap: 16px; position: relative; border: 2px solid transparent; transition: all 0.2s; cursor: pointer; }
+    .option-card.selected { border-color: var(--gold-light); }
     .opt-num { font-size: 1.6rem; font-weight: 900; }
     .opt-text { font-size: 0.95rem; font-weight: 600; flex: 1; }
-    .opt-arrow { color: var(--gold); font-size: 1.2rem; }
-    .option-card.selected .opt-arrow { color: var(--green); }
-    .propuesto-badge { position: absolute; top: -12px; right: 20px; background: var(--green); color: white; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 10px; }
+    .opt-arrow { color: var(--gold-light); font-size: 1.2rem; }
+    .option-card.selected .opt-arrow { color: #ffffff; }
+    .propuesto-badge { position: absolute; top: -12px; right: 20px; background: var(--gold-light); color: white; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 10px; }
     .summary-box { padding: 10px 24px 15px; }
     .summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.95rem; font-weight: 600; color: #1C1C1E; }
     .s-label { color: var(--text-sec); font-weight: 500; }
@@ -369,7 +381,7 @@
     .ct-modal-content { font-size: 0.85rem; color: #6B6B6B; line-height: 1.6; text-align: justify; }
 
     /* === TOAST & LOADER === */
-    .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1C1C1E; color: white; padding: 12px 22px; border-radius: 10px; font-size: 0.87rem; font-weight: 700; opacity: 0; transition: all 0.3s; z-index: 500; white-space: nowrap; pointer-events: none; }
+    .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--verde-jara); color: white; padding: 12px 22px; border-radius: 10px; font-size: 0.87rem; font-weight: 700; opacity: 0; transition: all 0.3s; z-index: 500; white-space: nowrap; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     ::-webkit-scrollbar { width: 0; height: 0; }
     .global-loader { position: fixed; inset: 0; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.2s; }
@@ -480,7 +492,7 @@
         transform: none;
         max-width: 100%;
         height: 70px;
-        background: #1C1C1E;
+        background: var(--verde-jara);
         border-top: none;
         border-bottom: 2px solid var(--gold);
         justify-content: center;
@@ -500,25 +512,72 @@
         flex-direction: row;
         gap: 8px;
         font-size: 0.9rem;
-        color: #AEAEB2;
+        color: rgba(255,255,255,0.7);
         padding: 10px 18px;
         border-radius: 10px;
       }
       .nav-item i { font-size: 1.05rem; }
-      .nav-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
-      .nav-item.active-nav { background: var(--orange); color: #ffffff; }
+      .nav-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.15); }
+      .nav-item.active-nav { background: rgba(255,255,255,0.25); color: #ffffff; }
 
-      /* Login Ejecutivo en Computadora */
-      #vista-login {
-        min-height: auto;
-        width: 100%;
-        max-width: 480px;
-        margin: 20px auto;
-        border-radius: 28px;
-        padding: 48px 44px;
-        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
-        border: 1px solid #E2E8F0;
+      /* Transiciones suaves estilo Apple para tarjetas interactivas */
+      .premium-card-outer, .info-row-card, .note-card, .referral-section, .limites-header-card, .como-funcionan-card, .metodo-card, .pasos-card, .ct-card {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
+      .premium-card-outer:hover, .info-row-card:hover, .note-card:hover, .referral-section:hover, .metodo-card:hover, .pasos-card:hover, .ct-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+      }
+
+      /* Login Ejecutivo en Computadora (Split-Screen Inyectado) */
+      #vista-login {
+        display: grid !important;
+        grid-template-columns: 50% 50%;
+        min-height: 100vh;
+        width: 100vw;
+        max-width: 100vw;
+        margin: -40px 0 0 0; /* Compensa el padding-top de .screen-wrap */
+        padding: 0;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        background: #F9FAF9; 
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      #vista-login::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 0; bottom: 0; width: 50%;
+        background: var(--verde-jara);
+        z-index: 0;
+      }
+      .login-left-panel {
+        grid-column: 1;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+      }
+      .login-right-panel {
+        grid-column: 2;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 40px;
+        height: 100%;
+      }
+      .login-left-panel .login-brand, .login-left-panel .login-brand span { color: #ffffff !important; font-size: 2.8rem; }
+      .login-left-panel .login-tagline { color: rgba(255,255,255,0.85) !important; font-size: 1.15rem; }
+      .login-left-panel .login-logo-img { width: 160px; height: 160px; box-shadow: 0 12px 35px rgba(0,0,0,0.15); margin-bottom: 24px; }
+      
+      .login-right-panel .login-card { max-width: 420px; width: 100%; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08); border: 1px solid #E2E8F0; }
+      .login-right-panel .login-footer { margin-top: 40px; }
 
       /* Splash Carga en Computadora */
       #vista-carga {
@@ -535,7 +594,7 @@
       #vista-dashboard {
         background: #ffffff;
         border-radius: 24px;
-        box-shadow: 0 12px 36px rgba(15, 23, 42, 0.07);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08); /* Sombra más Apple */
         overflow: hidden;
         padding-bottom: 36px;
         display: grid;
@@ -553,7 +612,7 @@
       #vista-dashboard > .section-div { display: none; }
 
       /* Columna Izquierda del Dashboard */
-      #vista-dashboard > .premium-card-outer { grid-column: 1; margin: 0 0 16px 32px; }
+      #vista-dashboard > .premium-card-outer { grid-column: 1; margin: 0 0 16px 32px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
       #vista-dashboard > .info-row-card { grid-column: 1; margin: 0 0 16px 32px; border: 1px solid var(--border); }
       #vista-dashboard > .btn-dark { grid-column: 1; width: calc(100% - 32px); margin: 0 0 18px 32px; }
       #vista-dashboard > .note-card { grid-column: 1; margin: 0 0 18px 32px; border: 1px solid var(--border); }
@@ -658,48 +717,59 @@
     <div class="screen-wrap">
 
       <div id="vista-login" class="fade-in">
-        <div class="login-logo-wrap">
-          <img class="login-logo-img" src="https://i.postimg.cc/LXYzQpMF/Logo_circular_Presta_Jara.png" alt="PrestaJara">
+        <!-- Panel Izquierdo (Solo visible en PC gracias al CSS Grid inyectado) -->
+        <div class="login-left-panel">
+          <img class="login-logo-img" src="https://prestajara.github.io/programa/logo.png" alt="PrestaJara">
           <div class="login-brand"><span>Presta</span>Jara</div>
           <div class="login-tagline">Tu crédito, fácil y seguro</div>
         </div>
+        
+        <!-- Panel Derecho (Formulario - Visible en Móvil y PC) -->
+        <div class="login-right-panel">
+          <!-- Este logo y título solo se ven en móvil (ocultos en PC por el CSS) -->
+          <div class="login-logo-wrap" style="display: var(--display-mobile-only, flex);">
+            <img class="login-logo-img" src="https://prestajara.github.io/programa/logo.png" alt="PrestaJara">
+            <div class="login-brand"><span>Presta</span>Jara</div>
+            <div class="login-tagline">Tu crédito, fácil y seguro</div>
+          </div>
 
-        <div class="login-card">
-          <div class="login-card-title">Iniciar sesión</div>
-          <div class="login-card-sub">Ingresa tus datos para continuar</div>
+          <div class="login-card">
+            <div class="login-card-title">Iniciar sesión</div>
+            <div class="login-card-sub">Ingresa tus datos para continuar</div>
 
-          <div class="login-field">
-            <label class="login-label" for="inp-numcliente">Número de cliente</label>
-            <div class="login-input-wrap">
-              <input id="inp-numcliente" class="login-input" type="text" placeholder="Ej. 000123" autocomplete="username">
-              <i class="fas fa-user login-input-icon"></i>
+            <div class="login-field">
+              <label class="login-label" for="inp-numcliente">Número de cliente</label>
+              <div class="login-input-wrap">
+                <input id="inp-numcliente" class="login-input" type="text" placeholder="Ej. 000123" autocomplete="username">
+                <i class="fas fa-user login-input-icon"></i>
+              </div>
             </div>
-          </div>
 
-          <div class="login-field" style="margin-bottom:6px;">
-            <label class="login-label" for="inp-password">Contraseña</label>
-            <div class="login-input-wrap">
-              <input id="inp-password" class="login-input" type="password" placeholder="••••••••" autocomplete="current-password" style="padding-right:46px;">
-              <button class="toggle-pass" type="button" onclick="togglePass()" id="toggle-eye">
-                <i class="fas fa-eye" id="eye-icon"></i>
-              </button>
+            <div class="login-field" style="margin-bottom:6px;">
+              <label class="login-label" for="inp-password">Contraseña</label>
+              <div class="login-input-wrap">
+                <input id="inp-password" class="login-input" type="password" placeholder="••••••••" autocomplete="current-password" style="padding-right:46px;">
+                <button class="toggle-pass" type="button" onclick="togglePass()" id="toggle-eye">
+                  <i class="fas fa-eye" id="eye-icon"></i>
+                </button>
+              </div>
             </div>
+
+            <div id="login-error" class="login-error hidden">
+              <i class="fas fa-circle-exclamation"></i>
+              <span id="login-error-msg">Número de cliente o contraseña incorrectos.</span>
+            </div>
+
+            <button class="btn-login" id="btn-login" onclick="intentarLogin()">Ingresar</button>
           </div>
 
-          <div id="login-error" class="login-error hidden">
-            <i class="fas fa-circle-exclamation"></i>
-            <span id="login-error-msg">Número de cliente o contraseña incorrectos.</span>
-          </div>
-
-          <button class="btn-login" id="btn-login" onclick="intentarLogin()">Ingresar</button>
+          <div class="login-footer">PrestaJara Préstamos  ·  Acceso seguro</div>
         </div>
-
-        <div class="login-footer">PrestaJara Préstamos  ·  Acceso seguro</div>
       </div>
 
       <div id="vista-carga" class="hidden">
         <div class="splash-logo">
-          <img class="splash-logo-img" src="https://i.postimg.cc/LXYzQpMF/Logo_circular_Presta_Jara.png" alt="PrestaJara">
+          <img class="splash-logo-img" src="https://prestajara.github.io/programa/logo.png" alt="PrestaJara">
           <div class="splash-logo-name"><strong>PrestaJara</strong> Préstamos</div>
         </div>
         <div class="pay-badge-3d">
@@ -743,12 +813,12 @@
         <button class="btn-dark" onclick="verificarPrestamoNuevo(this)">Solicitar crédito</button>
         
         <div class="note-card" onclick="abrirModalProximamente()">
-          <div class="note-title-row">Nota <span class="note-divider">|</span> <span id="nota-titulo">Nota</span>  ›</div>
+          <div class="note-title-row">Nota <span class="note-divider">|</span> <span id="nota-titulo">Nota</span>  ›</div>
           <div class="note-body" id="nota-mensaje">Mensaje de la nota...</div>
         </div>
         <div style="margin:0 16px; background:white; border-radius:14px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.08);">
           <button class="premium-bar-btn" onclick="cambiarVista('vista-pago')" style="margin:0; width:100%; border-radius:0;">
-            <div class="prem-bar-inner"><span style="color:var(--gold-light);">✦</span> <span id="tc-bar">CRÉDITO</span>  | <span class="prem-bar-count" id="beneficios-count">2 beneficio(s) de pago</span><i class="fas fa-chevron-right" style="font-size:0.75rem; opacity:0.6; margin-left:4px;"></i></div>
+            <div class="prem-bar-inner"><span style="color:var(--gold-light);">✦</span> <span id="tc-bar">CRÉDITO</span>  | <span class="prem-bar-count" id="beneficios-count">2 beneficio(s) de pago</span><i class="fas fa-chevron-right" style="font-size:0.75rem; opacity:0.6; margin-left:4px;"></i></div>
           </button>
           <div class="mi-pago-wrap" style="border-top:1px solid var(--border); border-radius:0;">
             <div class="mi-pago-label">Mi pago</div>
@@ -805,7 +875,7 @@
       <div id="vista-cuenta" class="hidden">
         <div class="pago-topbar"><button class="back-btn-icon" onclick="cambiarVista('vista-dashboard')">‹</button><span style="flex:1; text-align:center; font-weight:800; font-size:1.15rem; padding-right:24px; color:#1C1C1E;">Mi Cuenta</span></div>
         
-        <div style="background: linear-gradient(145deg, #F7E9B5 0%, #EAC94A 100%); padding: 30px 20px; display: flex; flex-direction: column; align-items: center; border-radius: 0 0 24px 24px; margin-bottom: 20px; box-shadow: var(--shadow);">
+        <div style="background: var(--gold-bg); padding: 30px 20px; display: flex; flex-direction: column; align-items: center; border-radius: 0 0 24px 24px; margin-bottom: 20px; box-shadow: var(--shadow);">
           <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" style="width: 90px; height: 90px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); background: white; padding: 5px; margin-bottom: 15px;">
           <div style="font-size: 1.25rem; font-weight: 800; color: #1C1C1E; text-align: center; line-height: 1.2;" id="cuenta-nombre">Nombre del Cliente</div>
           <div style="font-size: 0.95rem; font-weight: 700; color: #6B4C00; margin-top: 6px;">Cliente #<span id="cuenta-num">000000</span></div>
@@ -813,7 +883,7 @@
         
         <div class="info-row-card" style="margin-bottom: 12px;">
           <span class="info-row-label">Límite de crédito asignado</span>
-          <span class="info-row-value" style="font-size: 1.1rem; color: var(--green-dark);" id="cuenta-limite">$0.00</span>
+          <span class="info-row-value" style="font-size: 1.1rem; color: var(--verde-jara-dark);" id="cuenta-limite">$0.00</span>
         </div>
         
         <div class="note-card" style="margin-bottom: 20px; cursor: default;">
@@ -834,7 +904,7 @@
             <i class="fas fa-circle-info" style="color:#C0C0C0; font-size:0.8rem; margin-left:5px;"></i>
           </div>
           <div class="pending-due-text">Vence el <span id="pending-due">02/04/2026</span></div>
-          <div class="includes-credits-row" onclick="cambiarVista('vista-creditos-detalle')">El pago del periodo incluye <span id="num-creditos-text"> 2 créditos </span><i class="fas fa-chevron-right" style="font-size:0.75rem;"></i></div>
+          <div class="includes-credits-row" onclick="cambiarVista('vista-creditos-detalle')">El pago del periodo incluye <span id="num-creditos-text"> 2 créditos </span><i class="fas fa-chevron-right" style="font-size:0.75rem;"></i></div>
         </div>
         <button class="btn-dark" onclick="cambiarVista('vista-metodo-pago')">Pagar</button>
         <button class="btn-outline" onclick="abrirPagoAnticipado()">Pagar anticipadamente</button>
@@ -890,7 +960,7 @@
         </div>
         <div class="warning-box">
           <div class="warning-text">Tu CLABE puede cambiar en ciertas situaciones, por ejemplo, si ocurre un mantenimiento del sistema. Revisa bien tu código de pago antes de realizar una transferencia.</div>
-          <span class="guia-link" onclick="cambiarVista('vista-guia')">Guía de pagos  ›</span>
+          <span class="guia-link" onclick="cambiarVista('vista-guia')">Guía de pagos  ›</span>
         </div>
       </div>
 
@@ -1215,7 +1285,7 @@
             <p style="font-size: 0.9rem; color: #6B6B6B; line-height: 1.5;">Esta función está pendiente de configurar.<br>Pronto podrás disponer de tu crédito desde aquí.</p>
           </div>
           <div style="border-top: 1px solid #E5E5EA; background: #F9FAF9;">
-            <button style="width: 100%; padding: 16px; background: transparent; border: none; font-size: 1rem; font-weight: 800; color: #2A7B44; cursor: pointer;" onclick="document.getElementById('modal-proximamente').classList.add('hidden')">Entendido</button>
+            <button style="width: 100%; padding: 16px; background: transparent; border: none; font-size: 1rem; font-weight: 800; color: var(--verde-jara); cursor: pointer;" onclick="document.getElementById('modal-proximamente').classList.add('hidden')">Entendido</button>
           </div>
         </div>
       </div>
@@ -1228,7 +1298,7 @@
             <p id="alert-desc" style="font-size: 0.9rem; color: #6B6B6B; line-height: 1.5;">Mensaje</p>
           </div>
           <div style="border-top: 1px solid #E5E5EA; background: #F9FAF9;">
-            <button style="width: 100%; padding: 16px; background: transparent; border: none; font-size: 1rem; font-weight: 800; color: #2A7B44; cursor: pointer;" onclick="document.getElementById('modal-custom-alert').classList.add('hidden')">Entendido</button>
+            <button style="width: 100%; padding: 16px; background: transparent; border: none; font-size: 1rem; font-weight: 800; color: var(--verde-jara); cursor: pointer;" onclick="document.getElementById('modal-custom-alert').classList.add('hidden')">Entendido</button>
           </div>
         </div>
       </div>
@@ -1242,7 +1312,7 @@
           </div>
           <div style="border-top: 1px solid #E5E5EA; background: #F9FAF9; display: flex;">
             <button style="flex: 1; padding: 16px; background: transparent; border: none; border-right: 1px solid #E5E5EA; font-size: 1rem; font-weight: 700; color: #6B6B6B; cursor: pointer;" onclick="document.getElementById('modal-custom-confirm').classList.add('hidden')">Cancelar</button>
-            <button id="btn-confirm-ok" style="flex: 1; padding: 16px; background: transparent; border: none; font-size: 1rem; font-weight: 800; color: #2A7B44; cursor: pointer;">Aceptar</button>
+            <button id="btn-confirm-ok" style="flex: 1; padding: 16px; background: transparent; border: none; font-size: 1rem; font-weight: 800; color: var(--verde-jara); cursor: pointer;">Aceptar</button>
           </div>
         </div>
       </div>
@@ -1914,7 +1984,7 @@
             title: 'Navegador no compatible',
             html: '<p style="margin-bottom: 20px; color: #4a5568; font-size: 0.95rem;">Para que tu cámara funcione correctamente, por favor utiliza <b>Google Chrome</b> o <b>Safari</b>.</p>' +
                   '<div style="text-align: center; margin-top: 15px;"><img src="https://i.postimg.cc/W1GMzWJq/Picsart-26-03-25-01-39-05-071.jpg" alt="Chrome o Safari" style="max-width: 180px; height: auto; border-radius: 8px;"></div>',
-            icon: 'warning', allowOutsideClick: false, confirmButtonText: 'Aceptar', confirmButtonColor: '#1C1C1E'
+            icon: 'warning', allowOutsideClick: false, confirmButtonText: 'Aceptar', confirmButtonColor: '#0f9d58'
           });
           return;
         }
@@ -2175,7 +2245,7 @@
             showCancelButton: true,
             confirmButtonText: 'Abrir cámara',
             cancelButtonText: 'Cancelar',
-            confirmButtonColor: '#439859'
+            confirmButtonColor: '#0f9d58'
           }).then(res => {
             if (res.isConfirmed) document.getElementById('fileFirmaFinalFallback').click();
           });
