@@ -9,21 +9,20 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 
-  <style>
+<style>
     :root {
       --bg: #F2F2F7; --card: #FFFFFF; 
       --text: #1C1C1E; --text-sec: #6B6B6B; --text-light: #AEAEB2; 
       
-      /* Colores Corporativos: Tonos Verdes y Grises (Sin Dorados) */
+      /* Colores Corporativos: Paleta Monocromática Verde */
       --verde-jara: #0f9d58; 
       --verde-jara-dark: #0b7340; 
       --verde-jara-darker: #075e33;
       --verde-jara-light: #e8f5ec;
+      --verde-jara-brillante: #18b368;
       
-      /* Reemplazo del dorado por acentos verdes oscuros/premium */
-      --gold: #0b7340; 
-      --gold-light: #0f9d58;
-      --gold-bg: linear-gradient(145deg, #0f9d58 0%, #0b7340 100%);
+      /* Gradientes basados en verde para reemplazar los dorados */
+      --premium-bg: linear-gradient(145deg, #18b368 0%, #0f9d58 45%, #0b7340 100%);
       --green-bg: linear-gradient(145deg, #18b368 0%, #0f9d58 100%);
       
       --orange: #0f9d58; 
@@ -35,6 +34,10 @@
       --azul-instruccion: #0a3d62; --bg-banner-ice: #eef6ff;
       --error-color: #ff3b30; --warning-amber: #e17055;
     }
+    
+    /* === UTILIDADES VISIBILIDAD === */
+    .desktop-only { display: none !important; }
+    .mobile-only { display: flex !important; }
     
     /* === MODO VALIDANDO === */
     body.validating-mode .pay-zero, body.validating-mode .pay-percent, body.validating-mode .pay-label, body.validating-mode .prem-text {
@@ -129,7 +132,7 @@
     .btn-logout-circle { background: rgba(255,255,255,0.15); border: none; border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
     .btn-logout-circle i { color: white; font-size: 1rem; margin-left: 2px; }
     .btn-logout-circle:hover { background: rgba(255,255,255,0.25); }
-    .cuenta-line { height: 2px; background: var(--verde-jara-dark); width: 100%; transition: background 0.3s; }
+    .cuenta-line { height: 2px; background: var(--verde-jara-brillante); width: 100%; transition: background 0.3s; }
     .dash-header { padding: 16px 18px 14px; }
     .dash-title { font-size: 1.35rem; font-weight: 800; line-height: 1.2; color: #1C1C1E; }
     .dash-subtitle { display: flex; align-items: center; gap: 6px; color: var(--text-sec); font-size: 0.85rem; margin-top: 5px; font-weight: 600; }
@@ -141,9 +144,9 @@
     .prem-star-icon { color: white; font-size: 1rem; }
     .prem-header-text { color: white; font-weight: 800; font-size: 0.97rem; }
     .prem-header-text .chevron { opacity: 0.6; font-size: 0.75rem; margin-left: 4px; }
-    .premium-card-body { background: var(--verde-jara-dark); padding: 22px 20px 28px; position: relative; overflow: hidden; }
+    .premium-card-body { background: var(--premium-bg); padding: 22px 20px 28px; position: relative; overflow: hidden; }
     .premium-card-body::after { content: '$'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 6rem; color: rgba(255,255,255,0.06); font-weight: 900; pointer-events: none; }
-    .credit-revolv-label { font-size: 0.85rem; color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+    .credit-revolv-label { font-size: 0.85rem; color: rgba(255,255,255,0.85); font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
     .credit-revolv-label i { font-size: 0.72rem; }
     .credit-big-amount { font-size: 2.6rem; font-weight: 900; color: white; letter-spacing: -1px; }
     
@@ -163,7 +166,7 @@
     
     .premium-bar-btn { background: var(--verde-jara-dark); margin: 0 16px 20px; border-radius: 12px; border: none; padding: 13px 18px; width: calc(100% - 32px); display: flex; align-items: center; color: white; cursor: pointer; }
     .prem-bar-inner { display: flex; align-items: center; gap: 8px; font-size: 0.87rem; font-weight: 700; }
-    .prem-bar-count { color: #A8E0B5; }
+    .prem-bar-count { color: var(--verde-jara-brillante); }
     
     .section-div { height: 8px; background: var(--bg); }
     .section-heading { font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; color: #1C1C1E; }
@@ -187,7 +190,7 @@
     .referral-link-box { background: var(--verde-jara-dark); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 8px; }
     .copy-icon { color: rgba(255,255,255,0.6); font-size: 0.9rem; flex-shrink: 0; }
     .referral-url { color: white; font-size: 0.8rem; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
-    .copy-text-btn { background: transparent; border: none; color: #A8E0B5; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; padding: 0 2px; }
+    .copy-text-btn { background: transparent; border: none; color: var(--verde-jara-brillante); font-weight: 800; font-size: 0.85rem; flex-shrink: 0; padding: 0 2px; }
     .conocer-mas-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; font-weight: 700; margin-top: 12px; text-decoration: underline; cursor: pointer; color: var(--verde-jara); }
     
     .ver-btn-dark-sm { background: var(--verde-jara); color: white; border: none; border-radius: 10px; padding: 11px 18px; font-weight: 800; font-size: 0.87rem; flex-shrink: 0; }
@@ -520,11 +523,11 @@
         box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
       }
 
-      /* 
-         CORRECCIÓN DEL SPLIT-SCREEN (Login de Escritorio)
-         Se elimina el grid interno de #vista-login y se crea un contenedor 
-         absoluto que abarca el 100% de la ventana, sin márgenes grises.
-      */
+      /* CORRECCIÓN VISIBILIDAD DE LOGOS EN PC */
+      .mobile-only { display: none !important; }
+      .desktop-only { display: flex !important; }
+
+      /* SPLIT-SCREEN (Login de Escritorio) */
       .screen-wrap:has(#vista-login:not(.hidden)) {
         padding: 0 !important; max-width: 100% !important; margin: 0 !important;
       }
@@ -536,11 +539,10 @@
         background: #F9FAF9; border: none; box-shadow: none;
       }
       
-      /* El panel verde del lado izquierdo que cubre el 100% de alto y ancho de su mitad */
       .login-left-panel {
         grid-column: 1; background: var(--verde-jara);
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        height: 100vh; width: 100%; m0; padding: 0;
+        flex-direction: column; align-items: center; justify-content: center;
+        height: 100vh; width: 100%; margin: 0; padding: 0;
       }
       
       .login-right-panel {
@@ -612,7 +614,7 @@
   </style>
 </head>
 <!-- === FIN DE LA PARTE 1 === -->
-  <!-- === INICIO DE LA PARTE 2 === -->
+<!-- === INICIO DE LA PARTE 2 === -->
   <body>
     <div id="global-loader" class="global-loader hidden">
       <div class="spinner"></div>
@@ -622,17 +624,17 @@
     <div class="screen-wrap">
 
       <div id="vista-login" class="fade-in">
-        <!-- Panel Izquierdo (Solo visible en PC gracias al CSS Grid inyectado) -->
-        <div class="login-left-panel">
+        <!-- Panel Izquierdo (Solo visible en PC, oculto en móvil) -->
+        <div class="login-left-panel desktop-only">
           <img class="login-logo-img" src="https://prestajara.github.io/programa/logo.png" alt="PrestaJara">
           <div class="login-brand"><span>Presta</span>Jara</div>
           <div class="login-tagline">Tu crédito, fácil y seguro</div>
         </div>
         
-        <!-- Panel Derecho (Formulario - Visible en Móvil y PC) -->
+        <!-- Panel Derecho (Formulario - Visible en ambos) -->
         <div class="login-right-panel">
-          <!-- Este logo y título solo se ven en móvil (ocultos en PC por el CSS) -->
-          <div class="login-logo-wrap" style="display: var(--display-mobile-only, flex);">
+          <!-- Este logo y título solo se ven en móvil (ocultos en PC) -->
+          <div class="login-logo-wrap mobile-only">
             <img class="login-logo-img" src="https://prestajara.github.io/programa/logo.png" alt="PrestaJara">
             <div class="login-brand"><span>Presta</span>Jara</div>
             <div class="login-tagline">Tu crédito, fácil y seguro</div>
@@ -780,10 +782,10 @@
       <div id="vista-cuenta" class="hidden">
         <div class="pago-topbar"><button class="back-btn-icon" onclick="cambiarVista('vista-dashboard')">‹</button><span style="flex:1; text-align:center; font-weight:800; font-size:1.15rem; padding-right:24px; color:#1C1C1E;">Mi Cuenta</span></div>
         
-        <div style="background: var(--gold-bg); padding: 30px 20px; display: flex; flex-direction: column; align-items: center; border-radius: 0 0 24px 24px; margin-bottom: 20px; box-shadow: var(--shadow);">
+        <div style="background: var(--premium-bg); padding: 30px 20px; display: flex; flex-direction: column; align-items: center; border-radius: 0 0 24px 24px; margin-bottom: 20px; box-shadow: var(--shadow);">
           <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" style="width: 90px; height: 90px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); background: white; padding: 5px; margin-bottom: 15px;">
-          <div style="font-size: 1.25rem; font-weight: 800; color: #1C1C1E; text-align: center; line-height: 1.2;" id="cuenta-nombre">Nombre del Cliente</div>
-          <div style="font-size: 0.95rem; font-weight: 700; color: #6B4C00; margin-top: 6px;">Cliente #<span id="cuenta-num">000000</span></div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: white; text-align: center; line-height: 1.2;" id="cuenta-nombre">Nombre del Cliente</div>
+          <div style="font-size: 0.95rem; font-weight: 700; color: rgba(255,255,255,0.8); margin-top: 6px;">Cliente #<span id="cuenta-num">000000</span></div>
         </div>
         
         <div class="info-row-card" style="margin-bottom: 12px;">
@@ -909,7 +911,7 @@
           </div>
 
           <div class="limites-prem-badge">
-            <span style="color:var(--gold-light); font-size:1rem;">✦</span>
+            <span style="color:var(--verde-jara-brillante); font-size:1rem;">✦</span>
             <span>SALDO</span>
           </div>
         </div>
@@ -1272,7 +1274,7 @@
         </div>
       </div>
     </div>
-<!-- === FIN DE LA PARTE 2: DIME "SIGUIENTE" PARA LA PARTE 3 === -->
+<!-- === FIN DE LA PARTE 2 === -->
     <!-- === INICIO DE LA PARTE 3 === -->
     <script>
       // =========================================================================
