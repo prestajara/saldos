@@ -532,10 +532,11 @@
         padding: 0 !important; max-width: 100% !important; margin: 0 !important;
       }
       
+      /* Corrección de la superposición de vistas: removido el !important del display:grid */
       #vista-login {
         position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
         max-width: 100vw; margin: 0; padding: 0; border-radius: 0;
-        display: grid !important; grid-template-columns: 50% 50%;
+        display: grid; grid-template-columns: 50% 50%;
         background: #F9FAF9; border: none; box-shadow: none;
       }
       
