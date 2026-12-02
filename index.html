@@ -486,11 +486,12 @@
       html, body { background: #EEF2F6; margin: 0; padding: 0; }
 
       .screen-wrap {
-        max-width: 1140px;
+        max-width: 1000px;
         margin: 0 auto;
         background: transparent;
         min-height: 100vh;
         padding: 94px 28px 48px;
+        position: relative; /* Clave para el centrado absoluto de las tarjetas de login/carga */
       }
 
       /* Barra de Navegación Superior Ejecutiva en PC */
@@ -527,49 +528,54 @@
       .mobile-only { display: none !important; }
       .desktop-only { display: flex !important; }
 
-      /* SPLIT-SCREEN (Login de Escritorio) */
-      .screen-wrap:has(#vista-login:not(.hidden)) {
-        padding: 0 !important; max-width: 100% !important; margin: 0 !important;
-      }
+      /* 
+         LOGIN, SPLASH CARGA Y VISTAS SIMPLES EN ESCRITORIO
+         Se centra la tarjeta flotante sobre el fondo gris, sin dividir la pantalla
+      */
       
       #vista-login {
-        position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
-        max-width: 100vw; margin: 0; padding: 0; border-radius: 0;
-        /* Removido el !important de display:grid para que .hidden funcione */
-        display: grid; grid-template-columns: 50% 50%;
-        background: #F9FAF9; border: none; box-shadow: none;
-      }
-      
-      .login-left-panel {
-        grid-column: 1; background: var(--verde-jara);
-        flex-direction: column; align-items: center; justify-content: center;
-        height: 100vh; width: 100%; margin: 0; padding: 0;
-      }
-      
-      .login-right-panel {
-        grid-column: 2; background: #F9FAF9;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        height: 100vh; padding: 0 40px;
-      }
-      
-      .login-left-panel .login-brand, .login-left-panel .login-brand span { color: #ffffff !important; font-size: 2.8rem; }
-      .login-left-panel .login-tagline { color: rgba(255,255,255,0.85) !important; font-size: 1.15rem; }
-      .login-left-panel .login-logo-img { width: 160px; height: 160px; box-shadow: 0 12px 35px rgba(0,0,0,0.15); margin-bottom: 24px; background: white; padding: 10px; border-radius: 50%; }
-      
-      .login-right-panel .login-card { max-width: 420px; width: 100%; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08); border: 1px solid #E2E8F0; }
-      .login-right-panel .login-footer { margin-top: 40px; }
-
-      /* CORRECCIÓN: Splash Carga y Vistas Internas centradas absolutamente */
-      #vista-carga, #vista-dashboard, #vista-cuenta, #vista-pago, #vista-creditos-detalle, #vista-metodo-pago, #vista-limites, #vista-guia, #vista-prestamo-nuevo, #vista-contrato, #vista-biometria {
-        position: relative;
-        left: 50%; transform: translateX(-50%);
+        position: absolute;
+        top: 15vh; left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 440px;
+        min-height: auto;
+        padding: 40px;
+        border-radius: 24px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
       }
 
-      /* Splash Carga en Computadora */
       #vista-carga {
-        min-height: auto; width: 100%; max-width: 540px;
-        margin: 80px auto; border-radius: 28px; padding: 48px 44px;
-        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+        position: absolute;
+        top: 15vh; left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 440px;
+        min-height: auto;
+        padding: 48px 40px;
+        border-radius: 24px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        align-items: center;
+        text-align: center;
+      }
+
+      .login-left-panel { display: none !important; } /* Eliminamos el panel izquierdo del grid */
+      .login-right-panel {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 0; width: 100%; height: auto;
+      }
+      
+      /* Aseguramos que el logo del form de login sea visible en escritorio y esté centrado */
+      #vista-login .login-logo-wrap.mobile-only { display: flex !important; } 
+      .login-right-panel .login-card { max-width: 100%; box-shadow: none; border: none; padding: 0; background: transparent; }
+
+      /* Ajuste específico para centrar el texto del Splash en PC */
+      #vista-carga .splash-title, #vista-carga .splash-desc, #vista-carga .splash-pct-label {
+        text-align: center; width: 100%;
       }
 
       /* Dashboard en Cuadrícula Ejecutiva de 2 Columnas en PC */
@@ -578,7 +584,8 @@
         box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
         overflow: hidden; padding-bottom: 36px;
         display: grid; grid-template-columns: 1.15fr 0.85fr;
-        gap: 0 24px; align-items: start; max-width: 1000px;
+        gap: 0 24px; align-items: start;
+        width: 100%;
       }
       #vista-dashboard > .dash-top-bar, #vista-dashboard > .cuenta-line, #vista-dashboard > .dash-header { grid-column: 1 / -1; }
       #vista-dashboard > .dash-top-bar { padding: 18px 32px; }
